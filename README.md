@@ -406,12 +406,25 @@ improvements to inbox deletion behavior and reply-status indicators.
 ##### Student Messaging Enhancements
 
 I extended existing student messaging interfaces developed
-within the team rather than independently implementing the
-entire student messaging system.
+during earlier team project phases.
 
-My modifications included unread-message tracking, message
-retrieval, recipient selection, reply-field pre-population fixes,
-and communication associated with questions and reviews.
+My modifications included:
+
+- Updating unread-message counts when messages are selected.
+- Tracking unread private messages associated with individual
+  questions.
+- Resolving reply functionality and pre-populating recipient
+  and subject fields.
+- Adding message subject functionality.
+- Supporting recipient selection based on associated questions
+  and reviews.
+- Expanding the display of available questions, answers, and
+  reviews within the message composition interface.
+- Integrating private messaging functionality into the Student
+  Question-and-Answer Dashboard.
+
+I also developed automated JUnit tests for these messaging
+enhancements and their associated database operations.
 
 The following screenshots demonstrate message composition,
 successful submission, and unread-message information in the
