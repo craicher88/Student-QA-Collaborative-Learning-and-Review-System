@@ -28,6 +28,14 @@ JavaDoc, UML
 **Repository Type:** Technical portfolio case study. Original
 academic source code and coursework deliverables are not included.
 
+**Application Screenshots:** The screenshots throughout this
+repository illustrate selected examples of my individual
+contributions and their integration into the completed team
+application. They are representative examples rather than
+a comprehensive visual record of my development, testing,
+database, and software engineering contributions across
+all four project phases.
+
 ## Technical Highlights
 
 My individual contributions included:
@@ -631,9 +639,15 @@ developed team contributions.
 | Student private messaging | Extended existing team functionality, including unread tracking and context-specific communication |
 | Instructor moderation functionality | Developed automated tests for teammate-developed functionality |
 
-The screenshots in this repository show selected functionality
-from the integrated team application, with individual contributions
-identified in their accompanying descriptions.
+The accompanying screenshots illustrate selected functionality
+that I independently developed or contributed to within the
+integrated team application. Individual and collaborative
+contributions are distinguished throughout this case study.
+
+Additional contributions, including database development,
+automated testing, software design, integration, debugging,
+and technical documentation, are described in the relevant
+sections even where corresponding screenshots are not included.
 
 ## Software Development Process
 
