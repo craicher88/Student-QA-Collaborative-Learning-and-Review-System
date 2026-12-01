@@ -42,6 +42,8 @@ My individual contributions included:
 - Implemented and extended question-and-answer functionality,
   review management, account-role requests, content moderation,
   and private messaging.
+- Developed the original Staff Private Messages interface for
+  communication between staff and instructors.
 - Developed reusable input validation functionality.
 - Adapted and extended custom Java test automation.
 - Completed user story implementation plans across multiple
@@ -67,8 +69,8 @@ roles:
   communicate privately with students.
 
 - **Staff** — review student interactions, monitor content,
-  flag inappropriate material, and perform moderation
-  activities.
+  flag inappropriate material, perform moderation activities,
+  and communicate privately with staff and instructors.
 
 - **Instructors** — oversee student and reviewer activity,
   review moderation-related information, and manage
@@ -216,14 +218,24 @@ This phase established my experience integrating
 JavaFX interface development, application validation,
 and relational database functionality.
 
+#### Administrative User Management
+
+I developed administrative user-listing functionality, including
+searching and sorting account information and navigation to user
+profiles. The interface displays account details and assigned roles.
+
+![Administrative user management interface](assets/Admin-User-Management.webp)
+
 ### Phase 2 — Question-and-Answer Functionality
 
 The team selected my individual implementation as
 the foundation for the second development phase.
 
-My contributions focused on extending the student
-question-and-answer interface and integrating its
-functionality with the relational database.
+The Student Q&A Dashboard was developed collaboratively.
+My contributions focused on developing and extending its
+functionality and integrating it with the relational database.
+Other team members contributed additional CRUD, searching,
+filtering, and related application functionality.
 
 I implemented functionality allowing students to:
 
@@ -247,8 +259,9 @@ database operations.
 ### Phase 3 — Reviewer Functionality and Role Requests
 
 During the third development phase, I independently
-implemented reviewer review-management functionality
-and user role-request interfaces.
+implemented the original reviewer review-management interface
+and account-role request interface. The account-role request
+functionality was subsequently extended by a teammate.
 
 #### Reviewer Review Management
 
@@ -293,14 +306,15 @@ The team selected my individual implementation as
 the foundation for the final development phase.
 
 My contributions focused on staff moderation,
-student communication, reviewer functionality,
+staff and student communication, reviewer functionality,
 database integration, automated testing, and
 application refinement.
 
 #### Staff Content Moderation
 
-I developed and extended staff functionality for
-reviewing interactions between students and reviewers.
+I developed the original Staff Moderation Dashboard and
+extended its functionality for reviewing interactions between
+students and reviewers during the final development phase.
 
 The moderation interface supports examination of:
 
@@ -309,6 +323,8 @@ The moderation interface supports examination of:
 - Potential answers.
 - Reviewer feedback.
 - Private communication.
+
+![Staff moderation dashboard with sample questions, answers, reviews, and private messages](assets/Staff-Moderation-Dashboard.webp)
 
 Moderation functionality includes:
 
@@ -322,6 +338,31 @@ Moderation functionality includes:
 These workflows required coordinating user-interface
 behavior with persistent database state.
 
+##### Flagging Content and Input Validation
+
+When staff flag content, the application requires a reason.
+An empty reason is rejected with a validation message. Once a
+review is flagged, a visual indicator and tooltip communicate
+the recorded reason.
+
+![Dialog requesting a reason for flagging a review](assets/Staff-Flag-Review.webp)
+
+![Validation error for an empty flag reason](assets/Staff-Flag-Validation.webp)
+
+![Flagged review displaying a flag indicator and reason tooltip](assets/Staff-Flagged-Review.webp)
+
+##### User Muting and Content Visibility
+
+The staff interface requests confirmation before muting a user
+and explains that an instructor must reverse the action.
+Muted-user content is visually differentiated in the staff view,
+and moderation state affects content visibility and posting
+behavior in the student and reviewer interfaces.
+
+![Staff confirmation dialog for muting a user](assets/Staff-Mute-User.webp)
+
+![Staff view visually differentiating content from a muted user](assets/Staff-Muted-Content.webp)
+
 #### Student Question-and-Answer Improvements
 
 I extended student functionality to support:
@@ -332,20 +373,64 @@ I extended student functionality to support:
 - Application behavior associated with muted users.
 - Validation of actions affected by moderation state.
 
-#### Private Messaging Improvements
+The following screenshot shows the collaboratively developed
+Student Q&A Dashboard and my moderation-related improvements,
+including the feedback displayed when a muted user attempts
+to submit a question.
 
-I modified student messaging interfaces to improve
-message retrieval, read-status tracking, and communication
-associated with question-and-answer interactions.
+![Student Q&A Dashboard displaying a posting restriction](assets/Student-Posting-Restriction.webp)
 
-Unread message information is updated as users
-interact with their messages.
+#### Private Messaging Development and Improvements
+
+##### Staff Private Messages
+
+I independently developed the original Staff Private Messages
+interface, allowing staff to communicate with other staff
+members and instructors.
+
+The original implementation supports:
+
+- Viewing received and sent messages.
+- Composing and sending private messages.
+- Selecting staff or instructor recipients to pre-populate
+  recipient information.
+- Manually entering recipient information.
+- Replying to received messages.
+- Deleting received messages from the inbox.
+
+The final team implementation incorporates subsequent teammate
+improvements to inbox deletion behavior and reply-status indicators.
+
+![Staff Private Messages interface with recipient selection, inbox, and message composition](assets/Staff-Private-Messages.webp)
+
+##### Student Messaging Enhancements
+
+I extended existing student messaging interfaces developed
+within the team rather than independently implementing the
+entire student messaging system.
+
+My modifications included unread-message tracking, message
+retrieval, recipient selection, reply-field pre-population fixes,
+and communication associated with questions and reviews.
+
+The following screenshots demonstrate message composition,
+successful submission, and unread-message information in the
+integrated application.
+
+![Student composing a private feedback message associated with a question](assets/Student-Compose-Message.webp)
+
+![Successful message submission with updated unread count](assets/Student-Message-Sent.webp)
+
+![Student private messages inbox displaying an unread-message count](assets/Student-Private-Messages.webp)
 
 #### Reviewer Functionality Improvements
 
-I extended reviewer functionality to account for
-moderation restrictions, content visibility, and
-user mute status.
+I extended my original reviewer dashboard implementation to
+account for moderation restrictions, content visibility, and
+user mute status. These changes prevent muted reviewers from
+submitting reviews and exclude hidden content from relevant views.
+
+![Reviewer Dashboard displaying a posting restriction](assets/Reviewer-Posting-Restriction.webp)
 
 #### Database Development
 
@@ -361,7 +446,7 @@ of associated application data.
 
 My final-phase contributions also included:
 
-- Expanding automated JUnit test coverage.
+- Expanding the automated JUnit test suite.
 - Testing functionality developed by other team members.
 - Updating the user story implementation plan.
 - Refining UML class and sequence diagrams.
@@ -519,6 +604,24 @@ This required adapting my existing application
 functionality to accommodate independently
 developed team contributions.
 
+### Individual and Shared Development Responsibilities
+
+| Application Area | My Contribution |
+| --- | --- |
+| Administrator and user account setup | Extended existing interfaces and validation logic |
+| Administrative user listing | Developed listing, search, sorting, and profile navigation functionality |
+| Student Q&A Dashboard | Developed and extended functionality within a shared team implementation |
+| Reviewer Dashboard | Developed original interface and later moderation enhancements |
+| Account-role requests | Developed original interface; subsequently extended by a teammate |
+| Staff Moderation Dashboard | Developed original interface and final-phase moderation functionality |
+| Staff Private Messages | Developed original interface; subsequent deletion and reply-status enhancements were contributed by a teammate |
+| Student private messaging | Extended existing team functionality, including unread tracking and context-specific communication |
+| Instructor moderation functionality | Developed automated tests for teammate-developed functionality |
+
+The screenshots in this repository show selected functionality
+from the integrated team application, with individual contributions
+identified in their accompanying descriptions.
+
 ## Software Development Process
 
 ### Requirements Analysis
@@ -581,9 +684,9 @@ My individually attributed contributions included:
 | Source Files Documented During Phase 3 | 12 |
 | Individual Implementations Selected as Team Foundations | 3 Development Phases |
 
-These metrics describe implementation scope and
-test development rather than automated test
-coverage percentages.
+These metrics describe implementation scope and test development.
+The test counts represent implemented test methods, not verified
+current passing results or measured code coverage percentages.
 
 ## Engineering Skills Demonstrated
 
